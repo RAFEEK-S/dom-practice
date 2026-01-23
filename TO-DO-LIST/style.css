@@ -53,3 +53,8 @@ section ul li button {
   color: black;
   cursor: pointer;
 }
+
+#no-item{
+  text-align: center;
+  font-size: 30px;
+}
