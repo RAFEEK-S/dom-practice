@@ -31,28 +31,27 @@ var score = 0;
 //var seconds = 60;
 
 function displayQuiz() {
-  if(currentIndex < questions.length){
-  var disQuestions = questions[currentIndex];
-  var questionStructure = document.getElementById("question");
-  questionStructure.innerHTML = disQuestions.question;
+  if (currentIndex < questions.length) {
+    var disQuestions = questions[currentIndex];
+    var questionStructure = document.getElementById("question");
+    questionStructure.innerHTML = disQuestions.question;
 
-  for (let i = 0; i < disQuestions.choices.length; i++) {
-    let buttonList = document.getElementById("btn" + i);
-    buttonList.innerText = disQuestions.choices[i];
-    buttonList.onclick = function () {
-      showAnswer(questions[currentIndex].choices[i]);
-      //seconds = 60;
-    };
+    for (let i = 0; i < disQuestions.choices.length; i++) {
+      let buttonList = document.getElementById("btn" + i);
+      buttonList.innerText = disQuestions.choices[i];
+      buttonList.onclick = function () {
+        showAnswer(questions[currentIndex].choices[i]);
+        //seconds = 60;
+      };
+    }
+
+    var progressed = document.getElementById("progress");
+    progressed.innerHTML =
+      "question" + (currentIndex + 1) + "of" + questions.length;
+  } else {
+    var performance = document.createElement("p");
+    performance.innerHTML = "you want see your scores";
   }
-
-  var progressed = document.getElementById("progress");
-  progressed.innerHTML =
-    "question" + (currentIndex + 1) + "of" + questions.length;
-    
-}else{
-  var performance = document.createElement("p");
-  performance.innerHTML="you want see your scores"
-}
 }
 function showAnswer(answer) {
   if (questions[currentIndex].answer == answer) {
